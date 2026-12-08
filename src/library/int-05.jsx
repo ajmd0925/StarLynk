@@ -1,0 +1,12 @@
+// MIT · Copyright (c) 2026 StarLynk · 本站原创
+import { useState, useId } from 'react';
+
+export default function RevealAccordion({multiple=false,items=[{title:'如何复制源码',content:'打开详情页，点击「复制源码」。把组件放进 React + Tailwind 项目，即可开始使用。'},{title:'可以用于商业项目吗',content:'可以。全部组件以 MIT 许可提供，使用时请保留许可和版权声明。'},{title:'支持减少动态效果吗',content:'支持。开启系统的减少动态效果后，组件会使用更安静的呈现方式。'}],className = ''} = {}) {
+  const [open,setOpen]=useState([0]),uid=useId();
+  return <div className={`ui-int-05 ${className}`}>
+    <div className="accordion">{items.map((item,i)=><div className="acc-item" key={item.title}><h3><button type="button" id={`${uid}-trigger-${i}`} aria-expanded={open.includes(i)} aria-controls={`${uid}-${i}`} onClick={()=>setOpen(v=>v.includes(i)?v.filter(n=>n!==i):multiple?[...v,i]:[i])}>{item.title}<span style={{transform:open.includes(i)?"rotate(90deg)":""}}>›</span></button></h3><div role="region" aria-labelledby={`${uid}-trigger-${i}`} aria-hidden={!open.includes(i)} className="acc-panel" style={{gridTemplateRows:open.includes(i)?"1fr":"0fr"}} id={`${uid}-${i}`} inert={!open.includes(i)}><div><p>{item.content}</p></div></div></div>)}</div>
+    <style>{`.ui-int-05{position:relative;display:grid;place-items:center;width:100%;height:100%;font-family:ui-sans-serif,system-ui,sans-serif;color:inherit;box-sizing:border-box} .ui-int-05 *{box-sizing:border-box} .ui-int-05 button,.ui-int-05 input{font:inherit} .ui-int-05 button{cursor:pointer} .ui-int-05 button:disabled{opacity:.45;cursor:not-allowed} .ui-int-05 :focus-visible{outline:2px solid #E86AFD;outline-offset:5px}
+.ui-int-05 .accordion{width:min(320px,88%)}.ui-int-05 h3{margin:0;font-size:13px;font-weight:500}.ui-int-05 .acc-item{border-bottom:1px solid #c481fb33}.ui-int-05 button{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:none;padding:15px 0;color:inherit;text-align:left}.ui-int-05 button>span{font-size:22px;color:#A54BF8;transition:transform .25s}.ui-int-05 .acc-panel{display:grid;transition:grid-template-rows .25s}.ui-int-05 .acc-panel>div{overflow:hidden}.ui-int-05 p{font-size:12px;line-height:1.8;opacity:.65;margin:0;padding-bottom:15px}
+@media(prefers-reduced-motion:reduce){.ui-int-05 *,.ui-int-05 *::before,.ui-int-05 *::after{animation:none!important;transition:none!important}}@media(prefers-reduced-motion:reduce){.ui-int-05,.ui-int-05::before,.ui-int-05::after,.ui-int-05 *,.ui-int-05 *::before,.ui-int-05 *::after{animation:none!important;transition:none!important}}`}</style>
+  </div>;
+}

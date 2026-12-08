@@ -1,0 +1,33 @@
+{
+  "name": "starlynk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "playwright test",
+    "audit:completeness": "node scripts/audit-completeness.mjs",
+    "test:exports": "node --test scripts/tests/export-contract.test.mjs",
+    "sandbox:exports": "node scripts/build-export-sandbox.mjs",
+    "test:props": "node --test scripts/tests/prop-console.test.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.9.6"
+  },
+  "devDependencies": {
+    "@babel/parser": "^7.29.17",
+    "@babel/traverse": "^7.29.17",
+    "@playwright/test": "^1.65.2",
+    "@vitejs/plugin-react": "^5.1.1",
+    "autoprefixer": "^10.4.22",
+    "esbuild": "^0.28.2",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.17",
+    "vite": "^7.2.4"
+  }
+}

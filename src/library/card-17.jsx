@@ -1,0 +1,16 @@
+// MIT · Copyright (c) 2026 StarLynk · 本站原创
+import { useState } from 'react';
+
+export default function Card17({title='按下一点好心情',activeTitle='今天，也很不错'} = {}){
+const [happy,setHappy]=useState(false);
+return <div className="ui-card-17 sl-card17">
+<div className="base"><button type="button" aria-pressed={happy} onClick={()=>setHappy(v=>!v)}><span className="status"><i/> {happy?'好心情已点亮':'今日心情待点亮'}</span><span className="smile" aria-hidden="true">{happy?'☺':'◡'}</span><strong>{happy?activeTitle:title}</strong><span className="foot"><span>{happy?'再点一次，安静待机':'按住感受落下的深度'}</span><b>↓</b></span></button></div>
+
+<style>{`.sl-card17{position:relative;display:grid;place-items:center;width:100%;height:100%;min-width:0;font:13px/1.5 ui-sans-serif,system-ui,sans-serif;color:#28303b;isolation:isolate}.sl-card17 *,.sl-card17 *::before,.sl-card17 *::after{box-sizing:border-box}.sl-card17 h3,.sl-card17 p{margin:0}.sl-card17 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}.sl-card17 :focus-visible{outline:3px solid var(--color-5,#5A1FFB);outline-offset:5px}.sl-card17 .muted{color:#68707c;font-size:11px}
+
+.sl-card17 .base{position:relative;width:min(260px,calc(100% - 48px));height:183px;margin-top:9px;background:color-mix(in srgb,var(--color-5,#5A1FFB) 70%,#5d5968);border:1px solid color-mix(in srgb,var(--color-5,#5A1FFB) 60%,#5d5968);border-radius:18px;box-shadow:0 9px 13px #28303b15}.sl-card17 button{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:start;padding:18px 20px;border:1px solid #ffffffd0;border-radius:17px;background:linear-gradient(150deg,#fffdf4,color-mix(in srgb,var(--color-1,#FCAEFB) 65%,white));transform:translateY(-9px);transition:transform .13s,background .2s;text-align:left;box-shadow:inset 0 -2px 0 #ffffff90}.sl-card17 button:active{transform:translateY(-1px)}.sl-card17 .status{font-size:9px;display:flex;align-items:center;gap:6px;color:#5d6570}.sl-card17 .status i{width:6px;height:6px;border-radius:50%;background:#b4b8bd;box-shadow:inset 0 1px 1px #fff}.sl-card17 [aria-pressed=true] .status i{background:var(--color-5,#5A1FFB);box-shadow:0 0 0 3px color-mix(in srgb,var(--color-3,#C481FB) 25%,transparent)}.sl-card17 .smile{font-size:43px;line-height:1.4;color:var(--color-5,#5A1FFB)}.sl-card17 strong{font-size:16px}.sl-card17 .foot{display:flex;justify-content:space-between;align-items:center;width:100%;font-size:9px;color:#68707c;margin-top:auto}.sl-card17 .foot b{font-size:18px;color:var(--color-5,#5A1FFB)}
+
+.ui-card-17 .base{height:auto;min-height:194px} .ui-card-17 button{height:auto;min-height:194px;gap:6px} .ui-card-17 .status,.ui-card-17 .foot{font-size:11px} .ui-card-17 .foot{gap:8px}
+.ui-card-17 h3,.ui-card-17 strong,.ui-card-17 p,.ui-card-17 .sub{overflow-wrap:anywhere} .ui-card-17 button{touch-action:manipulation}
+@media(prefers-reduced-motion:reduce){.sl-card17,.sl-card17::before,.sl-card17::after,.sl-card17 *,.sl-card17 *::before,.sl-card17 *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.sl-card17 button:active{transform:translateY(-9px)}}@media(prefers-reduced-motion:reduce){.ui-card-17,.ui-card-17::before,.ui-card-17::after,.ui-card-17 *,.ui-card-17 *::before,.ui-card-17 *::after{animation:none!important;transition:none!important}}`}</style></div>;
+}

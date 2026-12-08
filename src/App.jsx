@@ -1,0 +1,12 @@
+import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import TopBar from './components/layout/TopBar';
+import HomePage from './pages/HomePage';
+import DetailPage from './pages/DetailPage';
+import PageBackground from './components/hero/HeroBackground';
+import { ColorSchemeProvider } from './components/layout/ColorSchemeContext';
+function ScrollToHash(){const {pathname,hash}=useLocation();useEffect(()=>{if(hash){requestAnimationFrame(()=>document.getElementById(hash.slice(1))?.scrollIntoView({behavior:'auto'}));}else window.scrollTo(0,0);},[pathname,hash]);return null;}
+function Footer(){return <footer className="site-footer"><Link to="/" className="footer-brand">StarLynk<span>让灵感，落在界面上。</span></Link><span className="footer-license">300 个原创组件 · MIT 开源许可</span><a href="#" onClick={e=>{e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}}>回到顶部 <ArrowUpRight size={14}/></a></footer>;}
+function SiteLayout(){return <><ScrollToHash/><PageBackground/><TopBar/><Routes><Route path="/" element={<HomePage/>}/><Route path="/component/:id" element={<DetailPage/>}/><Route path="*" element={<main className="not-found"><h1>这里暂时没有内容</h1><Link to="/">返回组件库</Link></main>}/></Routes><Footer/></>;}
+export default function App(){return <BrowserRouter><ColorSchemeProvider><SiteLayout/></ColorSchemeProvider></BrowserRouter>;}

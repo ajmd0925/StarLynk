@@ -1,0 +1,30 @@
+// MIT · Copyright (c) 2026 StarLynk · 本站原创
+import { useState, useRef, useEffect } from 'react';
+
+export default function Card47({ title = "河岸公园",dark=false} = {}){
+const [marked,setMarked]=useState(false);
+const frame=useRef(0),point=useRef(null);
+useEffect(()=>{
+ const media=matchMedia('(prefers-reduced-motion: reduce)');
+ function sync(){if(media.matches){cancelAnimationFrame(frame.current);frame.current=0;const node=point.current?.node;if(node)for(const p of ['--x','--y','--rx','--ry','--mx','--my'])node.style.removeProperty(p);}}
+ media.addEventListener('change',sync);
+ return()=>{cancelAnimationFrame(frame.current);media.removeEventListener('change',sync);};
+},[]);
+function move(e){
+ if(e.pointerType==='touch'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const node=e.currentTarget,b=node.getBoundingClientRect();
+ point.current={node,x:Math.max(0,Math.min(1,(e.clientX-b.left)/b.width)),y:Math.max(0,Math.min(1,(e.clientY-b.top)/b.height))};
+ if(frame.current)return;
+ frame.current=requestAnimationFrame(()=>{frame.current=0;const {node,x,y}=point.current;if(!node.isConnected)return;node.style.setProperty('--x',x*100+'%');node.style.setProperty('--y',y*100+'%');node.style.setProperty('--rx',(.5-y)*8+'deg');node.style.setProperty('--ry',(x-.5)*8+'deg');node.style.setProperty('--mx',(x-.5)*12+'px');node.style.setProperty('--my',(y-.5)*12+'px');});
+}
+function reset(e){cancelAnimationFrame(frame.current);frame.current=0;for(const p of ['--x','--y','--rx','--ry','--mx','--my'])e.currentTarget.style.removeProperty(p);}
+return <div className="ui-card-47 sl-card47" data-dark={dark}>
+<button type="button" className="map-card" aria-pressed={marked} onClick={()=>setMarked(v=>!v)} onPointerMove={move} onPointerLeave={reset} onPointerCancel={reset} onBlur={reset}><span className="map-grid" aria-hidden="true"><i className="river"/><i className="street"/></span><span className="map-top">城市里的小小逃离 <b>坐标 / 047</b></span><span className="location"><b aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="28" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="6"/><path d="M12 2v6m0 8v6M2 12h6m8 0h6"/></svg></b><strong>{title}</strong><span>{marked?'已加入想去清单':'离你一段散步的距离'}</span></span><span className="map-foot">{marked?'地点已标记 ✓':'轻点标记这个地方'} <b aria-hidden="true">↗</b></span></button>
+<style>{`.sl-card47{--paper:var(--card-paper);--card-paper:#fff;--ink:#28303b;--muted:#647080;--accent:color-mix(in srgb,var(--color-5,#5A1FFB) 78%,var(--ink));--wash:color-mix(in srgb,var(--color-1,#FCAEFB) 20%,var(--paper));--line:color-mix(in srgb,var(--ink) 14%,var(--paper));position:relative;display:grid;place-items:center;width:100%;height:100%;min-width:0;font:13px/1.5 ui-sans-serif,system-ui,sans-serif;color:var(--ink);isolation:isolate}.sl-card47[data-dark=true]{--card-paper:#202b3b;--ink:#f2f4fa;--muted:#bec8d6;--accent:color-mix(in srgb,var(--color-3,#C481FB) 70%,var(--ink))}.sl-card47 *,.sl-card47 *::before,.sl-card47 *::after{box-sizing:border-box}.sl-card47 h3,.sl-card47 p{margin:0}.sl-card47 button,.sl-card47 input{font:inherit;color:inherit}.sl-card47 button{cursor:pointer;-webkit-tap-highlight-color:transparent}.sl-card47 :focus-visible{outline:3px solid var(--accent);outline-offset:4px}.sl-card47 [hidden]{display:none!important}
+
+.sl-card47 .map-card{position:relative;width:min(282px,calc(100% - 44px));height:198px;padding:16px 18px;border:1px solid var(--line);border-radius:17px;background:var(--paper);overflow:hidden;text-align:left;isolation:isolate}.sl-card47 .map-grid{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--line) 1px,transparent 1px),linear-gradient(var(--line) 1px,transparent 1px);background-size:30px 30px;opacity:.6}.sl-card47 .river{position:absolute;top:-30px;right:20px;width:67px;height:280px;transform:rotate(31deg);border-radius:45%;background:var(--wash);border-left:2px solid var(--color-1,#FCAEFB);border-right:2px solid var(--color-1,#FCAEFB)}.sl-card47 .street{position:absolute;top:83px;left:-30px;width:340px;height:15px;border:1px solid var(--line);background:var(--paper);transform:rotate(-20deg)}.sl-card47 .map-top,.sl-card47 .map-foot{position:relative;display:flex;justify-content:space-between;gap:7px;font-size:8px;color:var(--muted)}.sl-card47 .map-top{position:absolute;top:16px;left:18px;right:18px}.sl-card47 .map-top b{font-weight:400}.sl-card47 .location{position:absolute;top:57px;left:calc(50% - 77px);width:154px;padding:10px 13px;border:1px solid var(--line);border-radius:11px;background:var(--paper);box-shadow:0 5px 12px #17233813;display:grid;grid-template-columns:24px 1fr;gap:3px 5px;transform:translate(var(--mx,0px),var(--my,0px));transition:transform .2s}.sl-card47 .location>b{font-size:26px;grid-row:span 2;color:var(--accent);line-height:1.2}.sl-card47 .location strong{font-size:12px}.sl-card47 .location>span{font-size:7px;color:var(--muted)}.sl-card47 .map-foot{position:absolute;left:18px;right:18px;bottom:15px;color:var(--accent)}.sl-card47 .map-card[aria-pressed=true] .location{border-color:var(--accent)}.sl-card47 .map-card:focus-visible .location{box-shadow:0 0 0 4px var(--wash)}
+.ui-card-47 .location{width:176px;left:calc(50% - 88px)} .ui-card-47 .location>span{font-size:10px;line-height:1.5} .ui-card-47 .map-top,.ui-card-47 .map-foot{font-size:10px} .ui-card-47 .location strong{font-size:14px}
+.ui-card-47 h3,.ui-card-47 strong,.ui-card-47 p,.ui-card-47 .sub{overflow-wrap:anywhere} .ui-card-47 button{touch-action:manipulation}
+@media(prefers-reduced-motion:reduce){.sl-card47,.sl-card47::before,.sl-card47::after,.sl-card47 *,.sl-card47 *::before,.sl-card47 *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.sl-card47 .location{transform:none!important}}@media(prefers-reduced-motion:reduce){.ui-card-47,.ui-card-47::before,.ui-card-47::after,.ui-card-47 *,.ui-card-47 *::before,.ui-card-47 *::after{animation:none!important;transition:none!important}}`}</style>
+</div>;
+}

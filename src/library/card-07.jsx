@@ -1,0 +1,17 @@
+// MIT · Copyright (c) 2026 StarLynk · 本站原创
+import { useState } from 'react';
+
+export default function Card7({ dark = false,title='今天，选一种心情'} = {}){
+const [selected,setSelected]=useState(1);
+return <div className="ui-card-07 sl-card7" style={{'--outer-ink':dark?'#f5efff':'#28303b','--outer-muted':dark?'#c6bed4':'#596371'}}>
+<div className="collection"><div className="heading"><b>{title}</b><span>03 张灵感签</span></div><div className="tickets" role="group" aria-label="选择灵感签">{['漫游','留白','跃迁'].map((label,i)=><button type="button" key={label} aria-pressed={selected===i} onClick={()=>setSelected(i)} style={{'--i':i,'--angle':`${(i-1)*10}deg`,'--paint':`var(--color-${i+1},#C481FB)`}}><span className="number">0{i+1}</span><span className="glyph">{['◒','✻','↗'][i]}</span><strong>{label}</strong></button>)}</div><p className="muted" role="status">已选择 · {['漫游','留白','跃迁'][selected]}</p></div>
+
+<style>{`.sl-card7{position:relative;display:grid;place-items:center;width:100%;height:100%;min-width:0;font:13px/1.5 ui-sans-serif,system-ui,sans-serif;color:#28303b;isolation:isolate}.sl-card7 *,.sl-card7 *::before,.sl-card7 *::after{box-sizing:border-box}.sl-card7 h3,.sl-card7 p{margin:0}.sl-card7 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}.sl-card7 :focus-visible{outline:3px solid var(--color-5,#5A1FFB);outline-offset:5px}.sl-card7 .muted{color:#68707c;font-size:11px}
+
+.sl-card7 .collection{width:min(290px,calc(100% - 32px));text-align:center}.sl-card7 .heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;font-size:11px}.sl-card7 .heading span{font-size:9px;color:#68707c}.sl-card7 .tickets{display:flex;justify-content:center;height:128px;gap:7px;align-items:start;padding-top:6px}.sl-card7 button{position:relative;flex:1;min-width:0;max-width:88px;height:116px;border:1px solid #ffffffd9;border-radius:11px;background:linear-gradient(155deg,#fff,var(--paint));box-shadow:0 6px 12px #28303b12;padding:10px;text-align:left;transform:rotate(var(--angle));transform-origin:50% 100%;transition:transform .55s cubic-bezier(.2,1.65,.35,1),box-shadow .3s}
+.sl-card7 .number{display:block;font-size:8px;opacity:.6}.sl-card7 .glyph{font-size:31px;display:block;text-align:center;color:var(--color-6,#2A1450);line-height:1.7}.sl-card7 strong{font-size:12px}.sl-card7 button:is(:hover,:focus-visible){transform:translateY(-8px) rotate(0deg);z-index:2}.sl-card7 button[aria-pressed=true]{transform:translateY(-15px) rotate(0deg);box-shadow:0 12px 20px #28303b20;z-index:1}.sl-card7 .muted{margin-top:6px;font-size:10px}
+
+.ui-card-07 .heading{gap:12px;color:var(--outer-ink)} .ui-card-07 .heading span,.ui-card-07 .collection>.muted{color:var(--outer-muted);font-size:11px} .ui-card-07 button{border-color:#bba5c555} .ui-card-07 .number{font-size:10px}
+.ui-card-07 h3,.ui-card-07 strong,.ui-card-07 p,.ui-card-07 .sub{overflow-wrap:anywhere} .ui-card-07 button{touch-action:manipulation}
+@media(prefers-reduced-motion:reduce){.sl-card7,.sl-card7::before,.sl-card7::after,.sl-card7 *,.sl-card7 *::before,.sl-card7 *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.sl-card7 button{transform:none!important}}@media(prefers-reduced-motion:reduce){.ui-card-07,.ui-card-07::before,.ui-card-07::after,.ui-card-07 *,.ui-card-07 *::before,.ui-card-07 *::after{animation:none!important;transition:none!important}}`}</style></div>;
+}
