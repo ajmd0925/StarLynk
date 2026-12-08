@@ -132,6 +132,26 @@ export function buildUsageSnippet(item, source, knobValues = {}) {
   ].join('\n');
 }
 
+// Keep restoration rules identical in the prompt appendix and file header.
+export const EXPORT_PARAMETER_NOTES = [
+  '签名保留：可选受控参数的签名默认值保持 undefined；禁止把当前固定的 checked/value 等值写成签名默认值。',
+  '调用处固定：可选受控参数中非 undefined 的当前值，只能在「当前调用」/用法的 JSX 调用处显式传入；不得写入签名默认值，也不得只写入内部状态初始值。',
+  '可写入签名默认的内容参数：普通文案、数值、非可选布尔值及 defaultChecked/defaultValue 等，签名默认值与当前调用均须匹配当前参数。',
+  '受控交互：以参数 !== undefined 判定受控；受控点击只回调请求，不改变显示状态，等待父级更新。',
+  '未固定：值为 undefined 的可选参数不传入 JSX 调用；省略受控参数才使用 defaultChecked/defaultValue 或内部初始值。',
+];
+
+export function getExportLayoutNotes(item) {
+  return [
+    '布局契约：根节点按内容尺寸；仅在宿主已有明确尺寸时，才可用 width/height:100% 或 absolute inset:0 填充宿主。',
+    '视口禁用：禁止 min-height:100vh/100svh/100dvh、h-screen、min-h-screen 或 position:fixed 全视口根节点。',
+    item.category === '背景'
+      ? '背景仅在 relative 且有明确高度的父容器内 absolute inset:0 铺满，不占据浏览器视口；复制用法已包含明确高度的宿主。'
+      : '舞台背景由宿主提供；组件根背景透明或 inherit，禁止在控件背后绘制整块紫色舞台面板；当前调用由页面宿主承载，不要另造 100vh 包装。',
+    '整页接入：粘贴到整页路由时由页面设置宿主尺寸，组件本身不得占据浏览器视口。',
+  ];
+}
+
 export function prepareExportSource(rawSource, item, { paletteRewriter, knobValues } = {}) {
   let source = typeof paletteRewriter === 'function' ? paletteRewriter(rawSource) : rawSource;
   if (knobValues) source = rewriteExportDefaults(source, knobValues);
@@ -147,9 +167,8 @@ export function prepareExportSource(rawSource, item, { paletteRewriter, knobValu
     ...buildUsageSnippet(item, source, knobValues).split('\n'),
     `Props / 默认值：${props.length ? '' : '无；直接渲染。'}`,
     ...props.map(prop => `  ${prop.name} = ${prop.defaultValue}`),
-    '可选受控参数保持 undefined；当前固定状态在上方用法中显式传入。复制用法与预览一致；省略受控参数时使用 defaultChecked/defaultValue 或内部初始值。',
-    '布局契约：根节点按内容尺寸或 width/height:100% 填充宿主；禁止 min-height:100vh/100svh/100dvh、h-screen、min-h-screen 或 position:fixed 全视口根节点。',
-    item.category === '背景' ? '背景仅在 relative 且有明确高度的父容器内 absolute inset:0 铺满，不占据浏览器视口。' : '舞台背景由宿主提供；组件根背景透明或 inherit，禁止在控件背后绘制整块紫色舞台。',
+    ...EXPORT_PARAMETER_NOTES,
+    ...getExportLayoutNotes(item),
     /--color-[1-6]/.test(source) ? '配色：--color-1…6 可由父级覆盖，未设置时使用源码默认色。' : null,
     '样式已内联；保留焦点与 prefers-reduced-motion 降级规则。',
     '', MIT_LICENSE,

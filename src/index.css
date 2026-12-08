@@ -126,6 +126,21 @@ button:disabled{cursor:not-allowed}
 .step-number{position:absolute;right:-27px;top:0;font-size:8px;color:var(--site-muted)}
 .about-steps h3{font-size:13px;margin:0 0 6px;font-weight:500}
 .about-steps p{font-size:11px;margin:0;color:var(--site-muted)}
+.category-guide{width:90%;max-width:1296px;margin:0 auto;padding:36px 0 50px;border-top:1px solid var(--site-line)}
+.category-guide-heading h2{font-size:22px;font-weight:550;letter-spacing:-.03em;margin:0 0 12px}
+.category-guide-heading p{font-size:12px;line-height:1.9;color:var(--site-muted);margin:0 0 24px}
+.category-guide-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.category-guide-list li{min-width:0}
+.category-guide-list a{display:block;height:100%;padding:18px;border:1px solid var(--site-line);border-radius:12px;background:var(--site-surface)}
+.category-guide-list a:hover{border-color:var(--site-line-strong);background:var(--site-subtle)}
+.category-guide-label{display:flex;align-items:center;gap:10px}
+.category-guide-label h3{font-size:13px;font-weight:500;margin:0}
+.category-guide-label span{font-size:11px;color:var(--site-muted)}
+.category-guide-label svg{margin-left:auto;flex-shrink:0;color:var(--site-muted)}
+.category-guide-list p{font-size:12px;line-height:1.9;color:var(--site-muted);margin:10px 0 0;overflow-wrap:anywhere}
+@media(max-width:800px){.category-guide-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.category-guide{padding:30px 0 40px}.category-guide-heading h2{font-size:20px}.category-guide-list{grid-template-columns:minmax(0,1fr);gap:12px}}
+.footer-license a{text-decoration:underline;text-underline-offset:3px}
 .site-footer{padding:28px 5%;border-top:1px solid var(--site-line);display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:10px;background:var(--site-chrome);border-color:var(--site-line);color:var(--site-muted)}
 .footer-brand{font-size:13px;font-weight:550;display:flex;align-items:center;gap:18px;color:var(--site-ink)}
 .footer-brand>span{font-size:10px;font-weight:400;color:var(--site-muted)}

@@ -1,4 +1,4 @@
-import { getExportApi, prepareExportSource, buildUsageSnippet, serializePropValue, splitTopLevel } from './prepareExportSource.js';
+import { getExportApi, prepareExportSource, rewriteExportDefaults, buildUsageSnippet, serializePropValue, splitTopLevel, EXPORT_PARAMETER_NOTES, getExportLayoutNotes } from './prepareExportSource.js';
 import { propConsoleOverrides, propLabels } from '../data/propConsoleOverrides.js';
 
 // Deliberately parse a literal subset. No eval/Function, imports, or client Babel.
@@ -85,15 +85,27 @@ export function validateControlValue(control, input) {
 // Pure handoff for Phase 3: current knobs, prompt text, complete source string.
 // This assembles the current state only; it performs no restoration evaluation.
 export function createLiveExport({ source, item, model, knobValues, dark, prompt = item.prompt, paletteRewriter }) {
-  const values = { ...knobValues };
+  // A partial update still lists every authoritative knob. Explicit undefined
+  // must win over defaults when an optional control is disabled again.
+  const values = { ...model.defaults, ...knobValues };
   if (model.api.props.some(p => p.name === 'dark')) values.dark = dark;
   const current = Object.entries(values).map(([name, value]) => `${name} = ${serializePropValue(value)}`).join('\n');
-  const apiLine = model.api.props.map(p => `${p.name}=${Object.hasOwn(values, p.name) && !/^undefined/.test(p.defaultValue) ? serializePropValue(values[p.name]) : p.defaultValue}`).join('；');
+  const apiLine = getExportApi(rewriteExportDefaults(source, values)).props.map(p => `${p.name}=${p.defaultValue}`).join('；');
   const updatedPrompt = prompt.replace(/\n*【当前参数】[\s\S]*$/, '').replace(/导出 API：[^\n]*/, () => `导出 API：${apiLine}。`);
+  const usageSnippet = buildUsageSnippet(item, source, values);
   return {
     knobValues: values,
-    generatedPrompt: `${updatedPrompt.trim()}\n\n【当前参数】\n以下参数优先于前文中的默认文案和数值，保留组件结构、动效与无障碍行为。\n${current || '无可编辑参数。'}\n可选受控参数的签名默认值保持 undefined；上列非 undefined 的固定状态必须在用法调用处显式传入，不得只写入 useState 初始值。以 checked !== undefined / value !== undefined 判定受控；受控点击只回调请求，不改变显示状态，等待父级更新。省略受控参数才使用 defaultChecked/defaultValue 或内部初始值。\n当前调用：\n${buildUsageSnippet(item, source, values)}\n布局：根节点按内容尺寸或 width/height:100% 填充宿主，禁止 min-height:100vh/100svh/100dvh、h-screen、min-h-screen 和 position:fixed 全视口根节点。\n${item.category === '背景' ? '背景仅在 relative 且有明确高度的父容器内 absolute inset:0 铺满。' : '预览舞台背景由宿主提供；组件根背景透明或 inherit，禁止在控件背后绘制整块紫色舞台面板。'}\n舞台：${dark ? '深色' : '浅色'}。dark 由舞台切换控制；事件回调由接入方提供。`,
+    generatedPrompt: [
+      updatedPrompt.trim(), '', '【当前参数】',
+      '参数快照：以下参数优先于前文中的默认文案和数值，保留组件结构、动效与无障碍行为。',
+      current || '无可编辑参数。', '',
+      '还原规则：', ...EXPORT_PARAMETER_NOTES.map(note => `- ${note}`),
+      '- 状态初值：固定受控值不得只写入 useState 初始值，必须在当前调用中显式传入。', '',
+      '当前调用：', usageSnippet, '',
+      ...getExportLayoutNotes(item),
+      `舞台：${dark ? '深色' : '浅色'}。dark 由舞台切换控制；事件回调由接入方提供。`,
+    ].join('\n'),
     exportedSource: prepareExportSource(source, item, { knobValues: values, paletteRewriter }),
-    usageSnippet: buildUsageSnippet(item, source, values),
+    usageSnippet,
   };
 }

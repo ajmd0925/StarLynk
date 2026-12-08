@@ -73,3 +73,37 @@ test('优先按钮正常与减动态反馈；新周期、颜色和倾角旋钮',
  await open(page,'bg-06');await input(page,'speed').fill('2');await expect(page.locator('.ui-bg-06 .curtain.a')).toHaveCSS('animation-duration','2.25s');await expect(page.locator('.ui-bg-06 .curtain.b')).toHaveCSS('animation-duration','2.5s');
  await open(page,'card-01');await input(page,'maxTilt').fill('0');await page.locator('.glass').hover({position:{x:10,y:10}});await expect.poll(()=>page.locator('.glass').evaluate(el=>el.style.transform)).toContain('rotateX(0deg)');
 });
+
+test('COD-28：可选受控旋钮启用、设值、禁用后复制保持一致', async ({ page }) => {
+ await page.emulateMedia({ reducedMotion: 'reduce' });
+ const errors = [];
+ page.on('pageerror', error => errors.push(error.message));
+ for (const [id, name, values, contentName] of [
+  ['int-01', 'checked', [false, true, false], 'aria-label'],
+  ['cmp-03', 'value', ['预览', '源码'], 'label'],
+ ]) {
+  await open(page, id);
+  await input(page, contentName).fill('当前内容参数');
+  const optional = field(page, name).locator('.prop-optional input');
+  await expect(optional).not.toBeChecked();
+  await optional.check();
+  for (const value of [...values, undefined]) {
+   if (value === undefined) await optional.uncheck();
+   else if (name === 'checked') await field(page, name).locator('.prop-checkbox input').setChecked(value);
+   else await input(page, name).selectOption(value);
+   const source = await copy(page, 'source'), prompt = await copy(page, 'prompt');
+   const api = getExportApi(source), snippet = await page.locator('.install-snippet').textContent();
+   expect(api.props.find(prop => prop.name === name).defaultValue).toBe('undefined');
+   expect(api.props.find(prop => prop.name === contentName).defaultValue).toBe('"当前内容参数"');
+   expect(prompt.match(/【当前参数】/g)).toHaveLength(1);
+   const appendix = prompt.split('【当前参数】')[1];
+   expect(appendix).toContain(`${name} = ${JSON.stringify(value) ?? 'undefined'}`);
+   for (const marker of ['签名保留：', '调用处固定：', '可写入签名默认的内容参数：', '宿主已有明确尺寸']) expect(appendix).toContain(marker);
+   expect(snippet.includes(` ${name}=`)).toBe(value !== undefined);
+   if (value !== undefined) expect(snippet).toContain(`${name}={${JSON.stringify(value)}}`);
+   expect(appendix).toContain(snippet);
+   expect(source).toContain(snippet.replace(/\n/g, '\n * '));
+  }
+ }
+ expect(errors).toEqual([]);
+});

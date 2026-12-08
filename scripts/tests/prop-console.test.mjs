@@ -96,6 +96,57 @@ test('controlled inputs remain optional in exports, fixed state travels in expli
  }
 });
 
+test('int-01 / cmp-03 enable, edit and disable keep snapshot, API, signature and usage consistent', () => {
+ for (const [id, name, fixedValues, content] of [
+  ['int-01', 'checked', [true, false], { defaultChecked: true, disabled: false, 'aria-label': '当前开关' }],
+  ['cmp-03', 'value', ['提示词', '源码'], { defaultValue: '提示词', label: '当前类型' }],
+ ]) {
+  const source = read(id), item = items.find(i => i.id === id), model = getPropConsoleModel(source, id);
+  const control = model.controls.find(c => c.name === name);
+  assert.equal(control.optional, true);
+  assert.ok(Object.hasOwn(model.defaults, name));
+  assert.equal(model.defaults[name], undefined);
+  let prompt = item.prompt;
+  for (const value of [undefined, control.initialValue, ...fixedValues, undefined]) {
+   const snapshot = createLiveExport({ source, item, model, knobValues: { ...content, [name]: value }, dark: false, prompt });
+   prompt = snapshot.generatedPrompt;
+   assert.equal(prompt.match(/【当前参数】/g).length, 1);
+   const appendix = prompt.split('【当前参数】')[1], current = appendix.split('还原规则：')[0];
+   const apiLine = prompt.split('\n').find(line => line.startsWith('导出 API：'));
+   const api = getExportApi(snapshot.exportedSource);
+   assert.equal(api.props.find(p => p.name === name).defaultValue, 'undefined');
+   assert.ok(apiLine.includes(`${name}=undefined`));
+   for (const [key, currentValue] of Object.entries(snapshot.knobValues)) {
+    assert.ok(current.split('\n').includes(`${key} = ${serializePropValue(currentValue)}`), `${id} ${key}`);
+   }
+   assert.equal(snapshot.usageSnippet.includes(`${name}={`), value !== undefined);
+   if (value !== undefined) assert.ok(snapshot.usageSnippet.includes(`${name}={${serializePropValue(value)}}`));
+   for (const [key, contentValue] of Object.entries(content)) {
+    assert.equal(api.props.find(p => p.name === key).defaultValue, serializePropValue(contentValue));
+    assert.ok(apiLine.includes(`${key}=${serializePropValue(contentValue)}`));
+    assert.ok(snapshot.usageSnippet.includes(`${key}={${serializePropValue(contentValue)}}`));
+   }
+   for (const text of [appendix, snapshot.exportedSource]) {
+    for (const marker of ['签名保留：', '调用处固定：', '可写入签名默认的内容参数：', '不得写入签名默认值，也不得只写入内部状态初始值', '未固定：']) assert.ok(text.includes(marker), `${id} ${marker}`);
+   }
+   assert.ok(appendix.includes('不得只写入 useState 初始值'));
+   assert.ok(appendix.includes(`当前调用：\n${snapshot.usageSnippet}`));
+   assert.ok(snapshot.exportedSource.includes(snapshot.usageSnippet.replace(/\n/g, '\n * ')));
+  }
+ }
+});
+
+test('live API line uses the same rewrite policy as the export, including untouched callbacks', () => {
+ const source = `export default function Demo({checked=undefined, text='旧文案', onChange=()=>true} = {}) {return <button>{text}</button>}`;
+ const item = { id: 'demo', name: '示例', category: '组件', prompt: '导出 API：旧参数。' };
+ const model = getPropConsoleModel(source, item.id);
+ const snapshot = createLiveExport({ source, item, model, knobValues: { checked: false, text: '', onChange: '忽略回调覆盖' }, dark: false });
+ const apiLine = snapshot.generatedPrompt.split('\n').find(line => line.startsWith('导出 API：'));
+ for (const prop of getExportApi(snapshot.exportedSource).props) assert.ok(apiLine.includes(`${prop.name}=${prop.defaultValue}`));
+ assert.ok(snapshot.usageSnippet.includes('checked={false} text={""}'));
+ assert.ok(!snapshot.usageSnippet.includes('onChange='));
+});
+
 test('every live prompt and export states host sizing; edited catalog prose agrees with priority behavior',()=>{
  const expanded=Object.fromEntries(items.filter(i=>/^(card|int|cmp)-/.test(i.id)&&+i.id.split('-')[1]>=6&&+i.id.split('-')[1]<=20||/^load-/.test(i.id)&&+i.id.split('-')[1]>=6).map(i=>[i.id,true]));
  for(const item of items){
@@ -111,6 +162,19 @@ test('every live prompt and export states host sizing; edited catalog prose agre
  const txt4=items.find(i=>i.id==='txt-04').prompt,txt5=items.find(i=>i.id==='txt-05').prompt;
  assert.ok(!/在800ms|减速到300|800ms计数/.test(txt4));
  assert.ok(!txt5.includes('减动态每6s直接切词'));
+});
+
+test('all categories share explicit host sizing and viewport bans in the appendix and export header', () => {
+ for (const item of items) {
+  const source = read(item.id), model = getPropConsoleModel(source, item.id);
+  const snapshot = createLiveExport({ source, item, model, knobValues: model.defaults, dark: false });
+  for (const text of [snapshot.generatedPrompt.split('【当前参数】')[1], snapshot.exportedSource.split(' */')[0]]) {
+   for (const marker of ['宿主已有明确尺寸', 'width/height:100%', 'absolute inset:0', '禁止 min-height:100vh/100svh/100dvh', 'h-screen', 'min-h-screen', 'position:fixed 全视口根节点', '整页接入：']) assert.ok(text.includes(marker), `${item.id} ${marker}`);
+   assert.ok(text.includes(item.category === '背景' ? '复制用法已包含明确高度的宿主' : '组件根背景透明或 inherit'), item.id);
+  }
+  if (item.category === '背景') assert.ok(snapshot.usageSnippet.includes("position: 'relative', height: 360"), item.id);
+  else assert.ok(!snapshot.usageSnippet.includes('<div'), item.id);
+ }
 });
 
 test('Phase 5: directed APIs are referenced and never left inside quoted JSX attributes',async()=>{

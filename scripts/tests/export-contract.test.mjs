@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { parse } from '@babel/parser';
 import { transform } from 'esbuild';
-import { getExportApi, prepareExportSource, buildUsageSnippet } from '../../src/utils/prepareExportSource.js';
+import { getExportApi, prepareExportSource, rewriteExportDefaults, buildUsageSnippet } from '../../src/utils/prepareExportSource.js';
 const catalog = JSON.parse(fs.readFileSync('src/data/catalog.json', 'utf8'));
 
 test('all catalog exports: license, actual dependency set, defaults, complete JSX, isolated imports', async () => {
@@ -49,4 +49,31 @@ export default function Demo({items=[{title:'a,b', ids:[1,2]}], 'aria-label':lab
 
 test('single-file export rejects site-local dependencies', () => {
   assert.throws(() => prepareExportSource("import helper from '../helper';export default function Demo(){return <div/>}", { id:'demo',name:'示例',category:'组件' }), /本站文件/);
+});
+
+test('rewrites skip optional runtime inputs and callbacks; usage keeps false, zero and empty strings', () => {
+  const raw = `export default function Demo({checked=undefined, value, selection=undefined, runtime=undefined /* runtime input */, onChange=()=>true, enabled=true, count=7, text='旧文案', defaultChecked=true, defaultValue=7} = {}) {return <div>{text}</div>}`;
+  const item = { id: 'demo', name: '示例', category: '组件' };
+  const values = { checked: false, value: 0, selection: '', runtime: 1, onChange: 'ignore', enabled: false, count: 0, text: '', defaultChecked: false, defaultValue: 0 };
+  const rewritten = rewriteExportDefaults(raw, values), api = getExportApi(rewritten);
+  for (const name of ['checked', 'value', 'selection', 'runtime', 'onChange']) {
+    assert.equal(api.props.find(p => p.name === name).defaultValue, getExportApi(raw).props.find(p => p.name === name).defaultValue, name);
+  }
+  for (const [name, value] of Object.entries(values).filter(([name]) => ['enabled', 'count', 'text', 'defaultChecked', 'defaultValue'].includes(name))) {
+    assert.equal(api.props.find(p => p.name === name).defaultValue, JSON.stringify(value), name);
+  }
+  const usage = buildUsageSnippet(item, rewritten, values);
+  for (const attribute of ['checked={false}', 'value={0}', 'selection={""}', 'enabled={false}', 'count={0}', 'text={""}', 'defaultChecked={false}', 'defaultValue={0}']) assert.ok(usage.includes(attribute), attribute);
+  assert.ok(!usage.includes('onChange='));
+  const disabled = { ...values, checked: undefined, value: undefined, selection: undefined, runtime: undefined };
+  const disabledUsage = buildUsageSnippet(item, rewriteExportDefaults(raw, disabled), disabled);
+  for (const name of ['checked', 'value', 'selection', 'runtime']) assert.ok(!disabledUsage.includes(` ${name}=`), name);
+  parse(prepareExportSource(raw, item, { knobValues: disabled }), { sourceType: 'module', plugins: ['jsx'] });
+});
+
+test('official component sources stay free of viewport sizing utilities', () => {
+  for (const item of catalog) {
+    const raw = fs.readFileSync(`src/library/${item.id}.jsx`, 'utf8');
+    assert.doesNotMatch(raw, /\b100(?:vh|svh|dvh)\b|\b(?:min-)?h-screen\b/, item.id);
+  }
 });

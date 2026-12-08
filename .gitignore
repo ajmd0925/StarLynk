@@ -1,23 +1,4 @@
-# dependencies
 node_modules/
-
-# production build
 dist/
-
-# local env and secrets
-.env
-.env.*
-!.env.example
-
-# browser tests and local tooling
 .playwright/
 test-results/
-playwright-report/
-
-# OS junk
-.DS_Store
-.DS_Store?
-._*
-Thumbs.db
-ehthumbs.db
-Desktop.ini
