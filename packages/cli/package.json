@@ -1,0 +1,19 @@
+{
+  "name": "@ajmd/starlynk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Copy StarLynk library JSX components into your project",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "starlynk": "bin/starlynk.js"
+  },
+  "files": ["bin", "src", "README.md", "LICENSE"],
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "starlynk": "node bin/starlynk.js",
+    "test": "node --test tests/*.mjs"
+  }
+}

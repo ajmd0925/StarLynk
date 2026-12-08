@@ -37,6 +37,24 @@
 
 背景组件需要放在**有明确高度、`position: relative` 的父容器**中。提供 `dark` 属性的组件可通过该属性适配舞台，按文件头默认参数和示例接入即可。
 
+## CLI / 本地拉取组件
+
+不打开网站也可直接复制原始 JSX。工作区包为 `@ajmd/starlynk`，命令为 `starlynk`；目前未发布 npm。在仓库根目录运行：
+
+```bash
+node packages/cli/bin/starlynk.js --help
+node packages/cli/bin/starlynk.js add btn-01 --out /tmp/demo-starlynk
+node packages/cli/bin/starlynk.js add btn --dry-run
+node packages/cli/bin/starlynk.js add 按钮 -o ./starlynk-components
+node packages/cli/bin/starlynk.js list
+npm run cli -- add btn-01
+npm run test:cli
+```
+
+支持精确 ID、分类前缀 `btn / txt / bg / card / load / int / cmp` 和中文分类名。`--out` / `-o` 默认输出到当前目录下的 `starlynk-components`；`--dry-run` 只打印计划；已有文件默认跳过，`--force` 可覆盖。每个文件前置完整 MIT 许可并保留原源码，接入项目需 React、JSX 编译与 Tailwind CSS，且需扫描组件输出目录。
+
+默认按包位置读取本仓库 `src/library/`；可用 `STARLYNK_LIBRARY=/path/to/src/library` 覆盖。在根目录执行 `npm install` 链接工作区后，可使用 `npx --no-install starlynk add btn-01`。未来发布或单独分发仍需随包提供或下载库资源。更多说明见 [CLI README](./packages/cli/README.md)。
+
 ## 技术栈
 
 - React 19 + React DOM 19

@@ -3,7 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
+    "cli": "node packages/cli/bin/starlynk.js",
+    "test:cli": "node --test packages/cli/tests/*.mjs",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
@@ -11,7 +16,8 @@
     "audit:completeness": "node scripts/audit-completeness.mjs",
     "test:exports": "node --test scripts/tests/export-contract.test.mjs",
     "sandbox:exports": "node scripts/build-export-sandbox.mjs",
-    "test:props": "node --test scripts/tests/prop-console.test.mjs"
+    "test:props": "node --test scripts/tests/prop-console.test.mjs",
+    "test:formats": "node --test scripts/tests/export-formats.test.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

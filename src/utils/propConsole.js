@@ -1,4 +1,5 @@
 import { getExportApi, prepareExportSource, rewriteExportDefaults, buildUsageSnippet, serializePropValue, splitTopLevel, EXPORT_PARAMETER_NOTES, getExportLayoutNotes } from './prepareExportSource.js';
+import { buildFormatExports } from './exportFormats.js';
 import { propConsoleOverrides, propLabels } from '../data/propConsoleOverrides.js';
 
 // Deliberately parse a literal subset. No eval/Function, imports, or client Babel.
@@ -93,6 +94,7 @@ export function createLiveExport({ source, item, model, knobValues, dark, prompt
   const apiLine = getExportApi(rewriteExportDefaults(source, values)).props.map(p => `${p.name}=${p.defaultValue}`).join('；');
   const updatedPrompt = prompt.replace(/\n*【当前参数】[\s\S]*$/, '').replace(/导出 API：[^\n]*/, () => `导出 API：${apiLine}。`);
   const usageSnippet = buildUsageSnippet(item, source, values);
+  const exportedSource = prepareExportSource(source, item, { knobValues: values, paletteRewriter });
   return {
     knobValues: values,
     generatedPrompt: [
@@ -105,7 +107,8 @@ export function createLiveExport({ source, item, model, knobValues, dark, prompt
       ...getExportLayoutNotes(item),
       `舞台：${dark ? '深色' : '浅色'}。dark 由舞台切换控制；事件回调由接入方提供。`,
     ].join('\n'),
-    exportedSource: prepareExportSource(source, item, { knobValues: values, paletteRewriter }),
+    exportedSource,
+    ...buildFormatExports(exportedSource, item, values, usageSnippet),
     usageSnippet,
   };
 }

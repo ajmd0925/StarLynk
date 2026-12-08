@@ -56,7 +56,7 @@ test('300 个详情：正确的源码、提示词、重播、舞台与许可',as
     const raw=fs.readFileSync(`src/library/${item.id}.jsx`,'utf8'),model=getPropConsoleModel(raw,item.id);
     expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe(createLiveExport({source:raw,item,model,knobValues:model.defaults,dark:item.category!=='背景',prompt:item.category==='背景'?rewriteBackgroundPrompt(item.prompt,backgroundPalettes[(Number(item.id.split('-')[1])-1)%backgroundPalettes.length]):item.prompt}).generatedPrompt);
     await page.getByRole('button',{name:'复制源码',exact:true}).click();
-    await expect(page.getByRole('button',{name:'源码已复制'})).toBeVisible();
+    await expect(page.getByRole('button',{name:'JSX 已复制'})).toBeVisible();
     expectExportContract(await page.evaluate(()=>navigator.clipboard.readText()),fs.readFileSync(`src/library/${item.id}.jsx`,'utf8'),item,item.category==='背景'?{paletteRewriter:s=>rewriteBackgroundSource(s,backgroundPalettes[(Number(item.id.split('-')[1])-1)%backgroundPalettes.length])}:undefined);
     await page.getByRole('button',{name:'浅色舞台'}).click();
     await expect(page.locator('.detail-stage')).toHaveClass(/stage-light/);

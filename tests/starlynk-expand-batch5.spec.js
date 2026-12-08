@@ -55,7 +55,7 @@ test('24 new composites fit narrow stages, retint, copy exact source, replay and
     await page.locator('.detail-stage').screenshot({path:`.playwright/starlynk-batch5/previews/${id}.png`});
     await page.getByRole('button',{name:'深色舞台',exact:true}).click();await expect(r).toHaveAttribute('data-dark','true');
     await page.locator('.detail-stage').screenshot({path:`.playwright/starlynk-batch5/previews/${id}-dark.png`});
-    await page.getByRole('button',{name:'复制源码',exact:true}).click();await expect(page.getByRole('button',{name:'源码已复制'})).toBeVisible();expectExportContract(await page.evaluate(()=>navigator.clipboard.readText()),fs.readFileSync(`src/library/${id}.jsx`,'utf8'),catalog.find(x=>x.id===id));
+    await page.getByRole('button',{name:'复制源码',exact:true}).click();await expect(page.getByRole('button',{name:'JSX 已复制'})).toBeVisible();expectExportContract(await page.evaluate(()=>navigator.clipboard.readText()),fs.readFileSync(`src/library/${id}.jsx`,'utf8'),catalog.find(x=>x.id===id));
     await page.getByRole('button',{name:'复制提示词',exact:true}).click();const promptItem=catalog.find(x=>x.id===id),raw=fs.readFileSync(`src/library/${id}.jsx`,'utf8'),model=getPropConsoleModel(raw,id);expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe(createLiveExport({source:raw,item:promptItem,model,knobValues:model.defaults,dark:true}).generatedPrompt);
     await page.emulateMedia({reducedMotion:'reduce'});
     expect(await r.evaluate(el=>el.getAnimations({subtree:true}).length),id+' has no reduced animation').toBe(0);

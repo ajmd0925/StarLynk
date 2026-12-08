@@ -1,4 +1,4 @@
-import { backgroundPalettes, paletteCssVars } from '../data/backgroundPalettes';
+import { backgroundPalettes, paletteCssVars } from '../data/backgroundPalettes.js';
 
 // Match each original token once, so a replacement never gets recolored again.
 // Keep alpha suffixes on bare palette colors; leave neutral/accent colors alone.

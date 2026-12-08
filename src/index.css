@@ -213,7 +213,12 @@ button:disabled{cursor:not-allowed}
 .license-line{display:flex;align-items:center;gap:9px;font-size:10px;color:var(--site-muted)}
 .license-line>svg{color:var(--site-ink)}
 .license-line small{font-size:9px;display:block;margin-top:5px;color:var(--site-muted)}
-.copy-actions{display:flex;gap:10px}
+.copy-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.export-format-selector{display:flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--site-line);border-radius:8px;background:var(--site-surface)}
+.export-format-selector button{height:35px;padding:0 10px;border-radius:5px;background:transparent;color:var(--site-muted);font-size:11px;white-space:nowrap;transition:background .2s,color .2s}
+.export-format-selector button:hover{background:var(--site-subtle);color:var(--site-ink)}
+.export-format-selector button[aria-pressed="true"]{background:var(--site-action);color:var(--site-action-ink)}
+.export-format-selector button:focus-visible{outline:2px solid var(--site-ink);outline-offset:2px}
 .copy-actions>button{display:flex;align-items:center;justify-content:center;gap:9px;height:43px;padding:0 19px;border-radius:8px;font-size:12px;font-weight:550;transition:background .2s,transform .2s}
 .copy-actions>button:hover{transform:translateY(-1px)}
 .copy-prompt{border:1px solid var(--site-line-strong);background:var(--site-surface);color:var(--site-ink)}
@@ -506,3 +511,8 @@ textarea.prop-input{resize:vertical}
 @media(max-width:900px){.prop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.prop-console{padding:16px}.prop-console-heading{flex-wrap:wrap;margin-bottom:16px}.prop-grid{grid-template-columns:minmax(0,1fr);gap:16px}}
 @media(prefers-reduced-motion:reduce){.prop-console *, .prop-console *::before,.prop-console *::after{animation:none!important;transition:none!important}.prop-reset:active:not(:disabled){transform:none}}
+
+@media(max-width:760px){
+.copy-actions .export-format-selector{flex-basis:100%;justify-content:center}
+.export-format-selector button{flex:1;max-width:140px}
+}
