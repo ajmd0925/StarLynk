@@ -25,6 +25,9 @@ export default function CircularPostmark({ title = '星光与你同在 · 灵感
 .ui-txt-39 [data-sl-motion]{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}
 
 }
+/* Size the postmark from its own preview, including short card stages. */
+.ui-txt-39{container:sl-postmark / size}
+@container sl-postmark (max-height:250px){.ui-txt-39 .sl-postmark{width:min(210px,100%,max(100px,calc(100cqh - 24px)))}}
 @media(prefers-reduced-motion:reduce){.ui-txt-39,.ui-txt-39::before,.ui-txt-39::after,.ui-txt-39 *,.ui-txt-39 *::before,.ui-txt-39 *::after{animation:none!important;transition:none!important}}`}</style>
   </div>;
 }

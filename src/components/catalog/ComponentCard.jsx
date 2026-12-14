@@ -1,5 +1,7 @@
+import FavoriteButton from '../discovery/FavoriteButton';
+import { catalogTagUrl } from '../../utils/tags';
 import { ArrowUpRight, Check, RotateCcw } from 'lucide-react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useEffect, useRef, useState } from 'react';
 import { backgroundPalettes, paletteCssVars } from '../../data/backgroundPalettes';
 import { useColorScheme } from '../layout/ColorSchemeContext';
@@ -20,6 +22,7 @@ const replayableInteractionIds = new Set([
 export default function ComponentCard({ item }) {
   const { scheme } = useColorScheme();
   const navigate = useNavigate();
+  const [params] = useSearchParams();
   const ref = useRef();
   const entrance = entranceIds.has(item.id);
   const background = item.category === '背景';
@@ -71,6 +74,7 @@ export default function ComponentCard({ item }) {
       </div>}
       <Link to={`/component/${item.id}`} className="preview-open" aria-label={`查看${item.name}详情`}><ArrowUpRight size={16}/></Link>
     </div>
-    <Link to={`/component/${item.id}`} className="card-caption"><h3>{item.name}</h3><span className="card-category">{item.category}</span><ArrowUpRight className="card-arrow" size={15}/></Link>
+    <div className="card-footer"><FavoriteButton item={item} compact/><Link to={`/component/${item.id}`} className="card-caption"><h3>{item.name}</h3><span className="card-category">{item.category}</span><ArrowUpRight className="card-arrow" size={15}/></Link></div>
+    <div className="card-tags" aria-label={`${item.name}标签`}>{item.tags.slice(0,3).map(tag=><Link key={tag} to={catalogTagUrl(tag,params)}>#{tag}</Link>)}</div>
   </article>;
 }

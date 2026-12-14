@@ -1,12 +1,11 @@
 import { Search, X, Command, Check } from 'lucide-react';
-import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useEffect, useRef } from 'react';
 import { schemes, useColorScheme } from './ColorSchemeContext';
 export default function TopBar() {
   const {scheme,setScheme} = useColorScheme();
-  const [params, setParams] = useSearchParams();
+  const [params] = useSearchParams();
   const navigate = useNavigate();
-  const location = useLocation();
   const search = useRef();
   const value = params.get('q') || '';
   useEffect(() => {
@@ -15,8 +14,11 @@ export default function TopBar() {
     return () => window.removeEventListener('keydown', listener);
   }, []);
   function change(q) {
+    // Router transitions may not have rendered the latest category selection yet.
+    // Read the committed URL so typing cannot restore a stale filter.
+    const location = window.location;
     if (location.pathname !== '/') navigate(`/?q=${encodeURIComponent(q)}#catalog`);
-    else { const next = new URLSearchParams(params); q ? next.set('q', q) : next.delete('q'); setParams(next, { replace: true, preventScrollReset: true }); if (q) document.getElementById('catalog')?.scrollIntoView({ behavior: 'auto' }); }
+    else { const next = new URLSearchParams(location.search); q ? next.set('q', q) : next.delete('q'); navigate({ search: next.toString(), hash: location.hash }, { replace: true, preventScrollReset: true }); if (q) document.getElementById('catalog')?.scrollIntoView({ behavior: 'auto' }); }
   }
   return <header className="topbar"><div className="topbar-inner">
     <Link to="/" className="brand" aria-label="StarLynk首页"><span className="brand-mark" aria-hidden="true"><i/><i/><i/><i/></span><span>StarLynk</span></Link>

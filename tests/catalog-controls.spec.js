@@ -69,7 +69,7 @@ test('一次性文字可用舞台左上角按钮重放，完整离开后仍会�
     await replay.click();
     await expect(component).not.toHaveAttribute('data-before-replay', 'true');
     await expect(page).toHaveURL(/category=/);
-    if (id === 'txt-04') await expect(component.locator('strong')).toHaveText('300');
+    if (id === 'txt-04') await expect(component.locator('strong')).toHaveText('312');
     // A one-shot settles without starting an idle loop.
     await expect.poll(() => component.evaluate(el => el.getAnimations({ subtree: true }).every(animation => animation.effect.getComputedTiming().iterations !== Infinity))).toBeTruthy();
     await component.evaluate(el => { el.dataset.beforeExit = 'true'; });
@@ -85,9 +85,9 @@ test('一次性文字可用舞台左上角按钮重放，完整离开后仍会�
   await number.scrollIntoViewIfNeeded();
   await number.getByRole('button', { name: '重放', exact: true }).focus();
   await page.keyboard.press('Enter');
-  await expect(number.locator('strong')).toHaveText('300');
+  await expect(number.locator('strong')).toHaveText('312');
   expect(await number.locator('.ui-txt-04').evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0);
   await page.goto('/component/txt-04');
   await page.getByRole('button', { name: '重新播放', exact: true }).click();
-  await expect(page.locator('.detail-stage strong')).toHaveText('300');
+  await expect(page.locator('.detail-stage strong')).toHaveText('312');
 });

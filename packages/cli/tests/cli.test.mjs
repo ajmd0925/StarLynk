@@ -34,15 +34,15 @@ test('exact id resolves and dry run creates no output, even outside the repo', a
   assert.deepEqual(await readdir(cwd), []);
 });
 
-test('prefix and Chinese category each resolve all 50 buttons', async t => {
+test('prefix and Chinese category each resolve all 52 buttons', async t => {
   const cwd = await tempDir(t);
   const ids = await resolveTarget('btn', library);
-  assert.equal(ids.length, 50);
+  assert.equal(ids.length, 52);
   assert.deepEqual(await resolveTarget('按钮', library), ids);
   for (const target of ['btn', '按钮']) {
     const result = cli(['add', target, '--dry-run', '-o', 'components'], { cwd });
     assert.equal(result.status, 0, result.stderr);
-    assert.equal(result.stdout.match(/^WOULD COPY /gm)?.length, 50);
+    assert.equal(result.stdout.match(/^WOULD COPY /gm)?.length, 52);
   }
   assert.deepEqual(await readdir(cwd), []);
 });
@@ -116,7 +116,7 @@ test('help requires no library, list includes catalog names, malformed commands 
   }
   const list = cli(['list']);
   assert.equal(list.status, 0, list.stderr);
-  assert.match(list.stdout, /btn\t按钮\t50/);
+  assert.match(list.stdout, /btn\t按钮\t52/);
   assert.match(list.stdout, /btn-01\t晨光按压/);
   for (const args of [['add'], ['add', 'btn-01', '--out'], ['add', 'btn-01', '--wat'], ['add', 'btn', 'txt'], ['oops']]) {
     const result = cli(args);

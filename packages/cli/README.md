@@ -23,7 +23,7 @@ npm run test:cli
 | 目标 | 行为 |
 | --- | --- |
 | `btn-01` | 精确复制一个文件 |
-| `btn` / `按钮` | 复制全部 50 个按钮 |
+| `btn` / `按钮` | 复制全部 52 个按钮 |
 | `txt` / `文字`、`bg` / `背景`、`card` / `卡片` | 按分类复制 |
 | `load` / `加载`、`int` / `交互`、`cmp` / `组件` | 按分类复制 |
 
@@ -37,6 +37,6 @@ npm run test:cli
 STARLYNK_LIBRARY=/path/to/StarLynk/src/library starlynk add btn-01 -o ./components
 ```
 
-列表可选读取库目录相邻的 `../data/catalog.json` 以显示名称，缺失时仍可复制和列出 ID。中文分类映射内置，文件列表是匹配依据；不会导入网站导出工具。包不复制或打包 300 个 JSX。单独移动/打包 CLI 时须设置 `STARLYNK_LIBRARY`；未来发布必须随包提供或另行下载库资源。
+列表可选读取库目录相邻的 `../data/catalog.json` 以显示名称，缺失时仍可复制和列出 ID。中文分类映射内置，文件列表是匹配依据；不会导入网站导出工具。包不复制或打包 312 个 JSX。单独移动/打包 CLI 时须设置 `STARLYNK_LIBRARY`；未来发布必须随包提供或另行下载库资源。
 
 包内测试：`npm test --workspace=@ajmd/starlynk`，或在根目录运行 `node --test packages/cli/tests/*.mjs`。

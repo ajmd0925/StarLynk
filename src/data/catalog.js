@@ -1,5 +1,5 @@
 import { createElement, lazy, Suspense } from 'react';
-import items from './catalog.json';
+import items from 'virtual:catalog-metadata';
 const modules = import.meta.glob('../library/*.jsx');
 const sources = import.meta.glob('../library/*.jsx', { query: '?raw', import: 'default' });
 export const categories = ['全部', '按钮', '文字', '背景', '卡片', '加载', '交互', '组件'];

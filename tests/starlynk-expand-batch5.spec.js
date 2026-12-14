@@ -5,7 +5,7 @@ import fs from 'node:fs';
 const catalog=JSON.parse(fs.readFileSync('src/data/catalog.json','utf8'));
 const ids=Array.from({length:24},(_,i)=>`cmp-${i+21}`);
 test.beforeEach(async({page})=>page.setDefaultTimeout(7000));
-const totals={bg:20,btn:50,txt:48,card:48,load:45,int:45,cmp:44};
+const totals={bg:20,btn:52,txt:49,card:49,load:46,int:49,cmp:47};
 async function open(page,id){
   await page.goto('/component/'+id);
   await page.addStyleTag({content:'.detail-stage{height:250px!important}.detail-stage-inner{width:100%!important;height:100%!important}.stage-note,.stage-coordinate{display:none!important}'});
@@ -15,29 +15,29 @@ async function fits(root){
   return root.evaluate(el=>{const b=el.firstElementChild.getBoundingClientRect(),s=el.closest('.detail-stage').getBoundingClientRect();return b.left>=s.left-1&&b.right<=s.right+1&&b.top>=s.top-1&&b.bottom<=s.bottom+1;});
 }
 
-test('300 records exactly match the library',()=>{
+test('312 records exactly match the library',()=>{
   const files=fs.readdirSync('src/library').filter(x=>x.endsWith('.jsx')).sort();
-  expect(catalog).toHaveLength(300);expect(new Set(catalog.map(x=>x.id)).size).toBe(300);
+  expect(catalog).toHaveLength(312);expect(new Set(catalog.map(x=>x.id)).size).toBe(312);
   expect(files).toEqual(catalog.map(x=>x.id+'.jsx').sort());
   for(const [prefix,total] of Object.entries(totals))expect(catalog.filter(x=>x.id.startsWith(prefix+'-'))).toHaveLength(total);
   for(const id of ids){const item=catalog.find(x=>x.id===id);expect(item.category).toBe('组件');expect(item.description).toContain('灵感来自交互类型：');expect(item.description).toContain('非复刻');expect(fs.readFileSync(`src/library/${id}.jsx`,'utf8').split('\n')[0]).toBe('// MIT · Copyright (c) 2026 StarLynk · 本站原创');}
 });
 
-test('all 300 interleave without holes, category totals/search work, previews load near view',async({page})=>{
+test('all 312 interleave without holes, category totals/search work, previews load near view',async({page})=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/');
-  await expect(page.locator('.component-card')).toHaveCount(300);
+  await expect(page.locator('.component-card')).toHaveCount(312);
   await expect(page.locator('.hero h1')).toHaveText('星光落于按键之上，');
   await expect(page.locator('.hero-subtitle')).toHaveText('链路承载每一次相逢。');
-  await expect(page.locator('.footer-license')).toContainText('300 个原创组件');
-  await expect(page.getByRole('navigation',{name:'组件分类'}).getByRole('button',{name:/全部\s*300/})).toBeVisible();
+  await expect(page.locator('.footer-license')).toContainText('312 个原创组件');
+  await expect(page.getByRole('navigation',{name:'组件分类'}).getByRole('button',{name:/全部\s*312/})).toBeVisible();
   const order=await page.evaluate(async()=>{const {displayCatalog}=await import('/src/data/catalog.js');return displayCatalog.map(x=>x.id);});
-  expect(order).toHaveLength(300);expect(new Set(order).size).toBe(300);expect(order.slice(0,7)).toEqual(['btn-01','txt-01','bg-01','card-01','load-01','int-01','cmp-01']);expect(order.at(-1)).toBe('btn-50');
+  expect(order).toHaveLength(312);expect(new Set(order).size).toBe(312);expect(order.slice(0,7)).toEqual(['btn-01','txt-01','bg-01','card-01','load-01','int-01','cmp-01']);expect(order.at(-1)).toBe('btn-52');
   expect(await page.locator('.card-stage-inner > div').count()).toBeLessThan(40);
   const sourceRequests=await page.evaluate(()=>performance.getEntriesByType('resource').filter(x=>/library\/.*\?raw/.test(x.name)).length);expect(sourceRequests).toBe(0);
-  for(const [category,count] of [['按钮',50],['文字',48],['背景',20],['卡片',48],['加载',45],['交互',45],['组件',44]]){
+  for(const [category,count] of [['按钮',52],['文字',49],['背景',20],['卡片',49],['加载',46],['交互',49],['组件',47]]){
     await page.getByRole('navigation',{name:'组件分类'}).getByRole('button',{name:category,exact:true}).click();await expect(page.locator('.component-card')).toHaveCount(count);
   }
-  await page.getByRole('navigation',{name:'组件分类'}).getByRole('button',{name:/全部\s*300/}).click();
+  await page.getByRole('navigation',{name:'组件分类'}).getByRole('button',{name:/全部\s*312/}).click();
   const tail=page.locator('[data-component="cmp-44"]');await tail.scrollIntoViewIfNeeded();await expect(tail.locator('.ui-cmp-44')).toBeVisible();
   await page.getByRole('textbox',{name:'搜索组件名称或标签'}).fill('cmp-44');await expect(page.locator('.component-card')).toHaveCount(1);await expect(page.locator('.card-caption h3')).toHaveText('星光发车检查');
   expect(errors).toEqual([]);

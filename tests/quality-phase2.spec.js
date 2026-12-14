@@ -40,7 +40,7 @@ test('七类实时编辑、重置与当前参数复制',async({page})=>{
     if(typeof sample.value==='boolean')await control(page,sample.prop).locator('input[type="checkbox"]').check();else await input(page,sample.prop).fill(sample.value);
     await sample.check();
     await assertCurrentCopy(page,{[sample.prop]:sample.prop==='value'?Number(sample.value):sample.prop==='options'?JSON.parse(sample.value):sample.value});
-    await page.getByRole('button',{name:'重置参数',exact:true}).click();
+    await page.getByRole('button',{name:/^重置参数(与配色)?$/}).click();
     if(typeof sample.value==='boolean')await expect(control(page,sample.prop).locator('input')).not.toBeChecked();else await expect(input(page,sample.prop)).toHaveValue(sample.prop==='options'?JSON.stringify(model.defaults[sample.prop],null,2):String(model.defaults[sample.prop]));
     await page.getByRole('button',{name:'复制源码',exact:true}).click();const resetApi=getExportApi(await page.evaluate(()=>navigator.clipboard.readText()));expect(resetApi.props.find(p=>p.name===sample.prop).defaultValue).toBe(JSON.stringify(model.defaults[sample.prop]));
   }
@@ -64,7 +64,9 @@ test('舞台拥有 dark，方案保持产品色，键盘焦点与路由重置',a
   const colors=()=>page.locator('.detail-stage-inner').evaluate(el=>Array.from({length:6},(_,i)=>getComputedStyle(el).getPropertyValue(`--color-${i+1}`).trim()));const before=await colors();await input(page,'suffix').fill('次灵感');
   for(const scheme of ['白','黑']){await page.getByRole('group',{name:'配色方案'}).getByRole('button',{name:scheme,exact:true}).click();expect(await colors()).toEqual(before);await expect(input(page,'suffix')).toHaveValue('次灵感');}
   await input(page,'suffix').focus();await page.keyboard.press('Tab');expect(await page.evaluate(()=>{const css=getComputedStyle(document.activeElement);return css.outlineStyle!=='none'&&parseFloat(css.outlineWidth)>=2;})).toBeTruthy();
-  await page.locator('.related-links a').first().click();await expect(page.locator('.ui-txt-01')).toBeVisible();await page.goBack();await expect(input(page,'suffix')).toHaveValue('个组件');
+  const related=page.locator('.related-links a').first(),href=await related.getAttribute('href'),targetId=href.split('/component/')[1];
+  expect(targetId).toMatch(/^[a-z]+-\d+$/);await related.click();await expect(page).toHaveURL(href);await expect(page.locator('.detail-stage .ui-'+targetId)).toBeVisible();
+  await page.goBack();await expect(page).toHaveURL('/component/txt-04');await expect(input(page,'suffix')).toHaveValue('个组件');
   await open(page,'card-06');await expect(input(page,'title')).toHaveValue('灵感已就绪');await expect(page.getByRole('button',{name:'重置参数'})).toBeEnabled();
   await open(page,'load-06');await expect(input(page,'description')).toHaveValue('正在对接两端的灵感');
 });

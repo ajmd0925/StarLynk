@@ -128,7 +128,7 @@ test('all interactions have working touch controls without pointer following',as
 test('batch 4 card replay remounts all previews; pointer motion produces zero React commits',async({page})=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.setViewportSize({width:1100,height:850});await page.goto('/');
-  await expect(page.locator('.component-card')).toHaveCount(300);
+  await expect(page.locator('.component-card')).toHaveCount(312);
   await page.evaluate(async ids=>{
     const transformed=await(await fetch('/src/components/catalog/ComponentCard.jsx')).text();
     const routerUrl=transformed.match(/from "([^"]*react-router-dom[^"]*)"/)[1];

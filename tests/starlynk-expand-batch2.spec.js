@@ -117,9 +117,9 @@ test('StarLynk 300 batch 2: hover treatments respond to keyboard focus; static t
     await page.goto(`/component/${id}`);
     const root = page.locator(`.detail-stage .ui-${id}`);
     const target = root.locator('[tabindex="0"]').first();
-    const subject = id === 'txt-43' ? target.locator('span') : root.locator('h2');
+    const subject = id === 'txt-43' ? target.locator(':scope > span').first() : root.locator('h2');
     const paint = () => subject.evaluate(el => {
-      const s = getComputedStyle(el); return [s.transform, s.backgroundPosition, s.textShadow].join('|');
+      const s = getComputedStyle(el); return [s.transform, s.backgroundPosition, s.textShadow, s.backgroundColor].join('|');
     });
     const initial = await paint();
     await target.focus();

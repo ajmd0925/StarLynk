@@ -18,7 +18,7 @@ function live(id, knobValues = {}, extra = {}) {
 }
 const body = html => html.split('<body>')[1].split('</body>')[0];
 
-test('all 300 formats retain MIT, JSX compatibility, parseable TSX and useful HTML with scoped CSS', async () => {
+test('all 312 formats retain MIT, JSX compatibility, parseable TSX and useful HTML with scoped CSS', async () => {
   assert.deepEqual(EXPORT_FORMATS.map(f => f.id), ['jsx', 'tsx', 'html']);
   for (const item of items) {
     const snapshot = live(item.id);

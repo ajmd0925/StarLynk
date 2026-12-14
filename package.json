@@ -16,8 +16,10 @@
     "audit:completeness": "node scripts/audit-completeness.mjs",
     "test:exports": "node --test scripts/tests/export-contract.test.mjs",
     "sandbox:exports": "node scripts/build-export-sandbox.mjs",
-    "test:props": "node --test scripts/tests/prop-console.test.mjs",
-    "test:formats": "node --test scripts/tests/export-formats.test.mjs"
+    "test:props": "node --test scripts/tests/prop-console.test.mjs scripts/tests/prop-demos.test.mjs",
+    "test:formats": "node --test scripts/tests/export-formats.test.mjs",
+    "test:discovery": "node --test scripts/tests/discovery.test.mjs",
+    "test:loading": "node --test scripts/tests/catalog-split.test.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

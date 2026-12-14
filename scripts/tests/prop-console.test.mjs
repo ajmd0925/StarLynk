@@ -18,7 +18,7 @@ test('literal inference never executes code and preserves escaped strings, primi
   assert.ok(!getPropConsoleModel(read('txt-04'), 'txt-04').controls.some(c => c.name === 'dark' || c.name === 'replay'));
 });
 
-test('all 300 APIs: current values rewrite defaults and usage without changing component bodies', () => {
+test('all 312 APIs: current values rewrite defaults and usage without changing component bodies', () => {
   const counts = {};
   for (const item of items) {
     const source = read(item.id), model = getPropConsoleModel(source, item.id), values = {...model.defaults};
@@ -45,7 +45,7 @@ test('all 300 APIs: current values rewrite defaults and usage without changing c
     for (const section of ['舞台','外观','文案/内容','动效/交互','禁止','验收']) assert.ok(snapshot.generatedPrompt.includes(`【${section}】`));
     assert.equal(snapshot.usageSnippet.split('\n').length, 2);
   }
-  assert.deepEqual(Object.fromEntries(Object.entries(counts).map(([c,v])=>[c,v.usable])), {'按钮':50,'文字':48,'背景':20,'卡片':48,'加载':45,'交互':45,'组件':44});
+  assert.deepEqual(Object.fromEntries(Object.entries(counts).map(([c,v])=>[c,v.usable])), {'按钮':52,'文字':49,'背景':20,'卡片':49,'加载':46,'交互':49,'组件':47});
 });
 
 test('invalid drafts preserve last valid values, optional controlled APIs and enum options are explicit', () => {

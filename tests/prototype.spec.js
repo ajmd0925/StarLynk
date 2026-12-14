@@ -6,11 +6,11 @@ import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 const catalog=JSON.parse(fs.readFileSync('src/data/catalog.json','utf8'));
 
-test('首页：300 个实时预览、分类、搜索与移动布局', async ({page})=>{
+test('首页：312 个实时预览、分类、搜索与移动布局', async ({page})=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.setViewportSize({width:1440,height:1000});
   await page.goto('/');
-  await expect(page.locator('.component-card')).toHaveCount(300);
+  await expect(page.locator('.component-card')).toHaveCount(312);
   await expect(page.locator('h1')).toHaveText('星光落于按键之上，');
   await expect(page.locator('.hero-subtitle')).toHaveText('链路承载每一次相逢。');
   await expect(page.locator('.welcome-pill')).toHaveText('欢迎 ｜ 浏览组件，复制即可使用');
@@ -30,7 +30,7 @@ test('首页：300 个实时预览、分类、搜索与移动布局', async ({pa
   await expect(page.locator('.card-caption h3')).toHaveText('点阵起伏');
   await search.fill('不存在的组件');await expect(page.locator('.empty-state')).toBeVisible();
   await page.getByRole('button',{name:'查看全部组件'}).click();
-  await expect(page.locator('.component-card')).toHaveCount(300);
+  await expect(page.locator('.component-card')).toHaveCount(312);
   // Scroll all previews into view, including their one-time entrance animations.
   for(const card of await page.locator('.component-card').all())await card.scrollIntoViewIfNeeded();
   await page.setViewportSize({width:390,height:844});await page.goto('/');
@@ -41,7 +41,7 @@ test('首页：300 个实时预览、分类、搜索与移动布局', async ({pa
   expect(errors).toEqual([]);
 });
 
-test('300 个详情：正确的源码、提示词、重播、舞台与许可',async({page})=>{
+test('312 个详情：正确的源码、提示词、重播、舞台与许可',async({page})=>{
   test.setTimeout(480000);
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.setViewportSize({width:1440,height:1000});
@@ -85,6 +85,6 @@ test('键盘交互、状态、通知和减少动态效果',async({page})=>{
   await page.goto('/component/cmp-02');await expect(page.locator('.toast.shown')).toBeVisible();await page.getByRole('button',{name:'关闭通知'}).click();await expect(page.locator('.toast')).not.toHaveClass(/shown/);await page.getByRole('button',{name:'显示通知'}).click();await expect(page.locator('.toast.shown')).toBeVisible();
   await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');
   expect(await page.locator('.page-background canvas').evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
-  await page.goto('/component/txt-04');await expect(page.locator('.count strong')).toHaveText('300');
+  await page.goto('/component/txt-04');await expect(page.locator('.count strong')).toHaveText('312');
   await page.goto('/component/load-05');await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow','65');
 });

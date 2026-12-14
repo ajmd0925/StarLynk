@@ -1,7 +1,7 @@
 // MIT · Copyright (c) 2026 StarLynk · 本站原创
 import { useState, useEffect } from 'react';
 
-export default function SettledNumber({value=300,suffix='个组件',duration=800,replay=0,dark=true,className = ''} = {}) {
+export default function SettledNumber({value=312,suffix='个组件',duration=800,replay=0,dark=true,className = ''} = {}) {
   const [number,setNumber]=useState(()=>typeof matchMedia !== 'undefined'&&matchMedia('(prefers-reduced-motion: reduce)').matches?value:0);
   const [settled,setSettled]=useState(()=>typeof matchMedia !== 'undefined'&&matchMedia('(prefers-reduced-motion: reduce)').matches);
   useEffect(()=>{
