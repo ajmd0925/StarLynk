@@ -2,7 +2,9 @@
 
 原创 React + Tailwind UI 组件分享站：312 个可交互组件，实时预览，一键复制源码与 AI 提示词。
 
-[在线体验](https://starlynk.pages.dev) · [GitHub 仓库](https://github.com/ajmd0925/StarLynk) · [MIT License](./LICENSE)
+[在线体验](https://starlynk.pages.dev) · [GitHub 仓库](https://github.com/ajmd0925/StarLynk) · [MIT License](./LICENSE) · [设计体系（本地 /design）](/design)
+
+设计体系页包含设计 token、7 类用法规范与组合案例；本地访问 `/design`，后续线上地址为 `https://starlynk.pages.dev/design`（本次仅本地实现，未上线）。
 
 ## 组件分类
 
@@ -135,7 +137,7 @@ npx playwright test --config playwright.existing.config.js
 
 ## 许可说明
 
-项目采用 [MIT License](./LICENSE)，版权为 **Copyright (c) 2026 StarLynk**。允许商业使用、修改与分发；使用或分发软件副本及其重要部分时，须保留版权与许可声明。复制出的 JSX 已包含 MIT 许可全文，请保留文件头声明。软件按「原样」提供，不作担保，具体条款见 LICENSE。
+项目采用 [MIT License](./LICENSE) · [设计体系（本地 /design）](/design)，版权为 **Copyright (c) 2026 StarLynk**。允许商业使用、修改与分发；使用或分发软件副本及其重要部分时，须保留版权与许可声明。复制出的 JSX 已包含 MIT 许可全文，请保留文件头声明。软件按「原样」提供，不作担保，具体条款见 LICENSE。
 
 ## 已知限制
 
